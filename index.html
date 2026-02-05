@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day for Mukku 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #FFF0F5; /* Lavender Blush */
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Falling Petals */
+        .petal {
+            position: absolute;
+            background: #FFB6C1;
+            border-radius: 150% 0 150% 150%;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+            z-index: 10;
+            border: 2px solid #FFC0CB;
+        }
+
+        .mukku {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #FF1493;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.2);
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow {
+            from { transform: scale(1); text-shadow: 0 0 5px #FF69B4; }
+            to { transform: scale(1.05); text-shadow: 0 0 15px #FF1493; }
+        }
+
+        .sms-icon {
+            font-size: 4.5rem;
+            cursor: pointer;
+            display: inline-block;
+            margin: 20px 0;
+            animation: float 2s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* The Bouquet Wrapper */
+        .bouquet-wrap {
+            position: relative;
+            width: 180px;
+            height: 220px;
+            margin: 20px auto;
+            display: none;
+        }
+        .wrapper-paper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 120px;
+            background: #f3e5ab; /* Golden paper color */
+            clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+            border: 1px solid #d4c58d;
+            z-index: 2;
+        }
+        .wrapper-ribbon {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 15px;
+            background: #FF0000;
+            border-radius: 5px;
+            z-index: 3;
+        }
+
+        .rose {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+        }
+        .rose-label {
+            position: absolute;
+            font-size: 0.75rem;
+            background: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .show-rose { opacity: 1; transform: translateY(0); }
+
+        .btn-special {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #FF1493;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+
+        #final-msg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #FFF0F5;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-card" class="card">
+    <div id="step1">
+        <p style="font-size: 1.4rem;">Hey <span class="mukku">Mukku</span>,<br>Aapke liye ek surprise hai!</p>
+        <div class="sms-icon" onclick="openSurprise()">💟</div>
+    </div>
+
+    <div id="step2" style="display:none;">
+        <h2 style="color: #E74C3C; margin: 0;">Happy Rose Day!</h2>
+        <div class="bouquet-wrap" id="bouquet">
+            <div class="rose" id="rose1" style="left: 40px; top: 10px;">🥀<span class="rose-label">I meow u 💕</span></div>
+            <div class="rose" id="rose2" style="left: 70px; top: -15px;">🌸<span class="rose-label">You're beautiful ❤️</span></div>
+            <div class="rose" id="rose3" style="left: 100px; top: 10px;">💐<span class="rose-label">Be happy 😺 🤍</span></div>
+            
+            <div class="wrapper-paper"></div>
+            <div class="wrapper-ribbon"></div>
+        </div>
+        <p id="present-text" style="font-size: 1.1rem; color: #555; margin-top: 10px; opacity:0;"></p>
+        <button class="btn-special" id="msgBtn" onclick="showFinal()">Click Read Message</button>
+    </div>
+</div>
+
+<div id="final-msg">
+    <h1 style="color: #FF1493; font-size: 2.5rem; text-align: center;">Thanks for everything 💌</h1>
+    <button onclick="location.reload()" style="background: #333; color:white; border:none; padding:10px 20px; border-radius:20px; margin-top:20px;">Back</button>
+</div>
+
+<script>
+    // Generate Petals
+    for (let i = 0; i < 15; i++) {
+        let p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.width = p.style.height = (Math.random() * 15 + 10) + 'px';
+        p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(p);
+    }
+
+    function openSurprise() {
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        document.getElementById('bouquet').style.display = 'block';
+
+        // Animate Roses one by one
+        setTimeout(() => document.getElementById('rose1').classList.add('show-rose'), 500);
+        setTimeout(() => document.getElementById('rose2').classList.add('show-rose'), 1200);
+        setTimeout(() => document.getElementById('rose3').classList.add('show-rose'), 1900);
+
+        // Text animation
+        setTimeout(() => {
+            let txt = document.getElementById('present-text');
+            txt.innerText = "Take care Madam Ji! 🤲🌹";
+            txt.style.opacity = 1;
+            txt.style.transition = "opacity 1s";
+        }, 2800);
+
+        // Show button
+        setTimeout(() => {
+            document.getElementById('msgBtn').style.display = 'inline-block';
+        }, 3800);
+    }
+
+    function showFinal() {
+        document.getElementById('final-msg').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
